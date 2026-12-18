@@ -10,10 +10,10 @@ const EMAILS = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const CARDS = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 
 function solve(buf) {
-  const text = buf.toString('latin1')
-    .replace(KEYS, '[KEY]')
-    .replace(EMAILS, '[EMAIL]')
-    .replace(CARDS, '[CARD]');
+  let text = buf.toString('latin1');
+  if (text.includes('_')) text = text.replace(KEYS, '[KEY]');
+  if (text.includes('@')) text = text.replace(EMAILS, '[EMAIL]');
+  if (/\d/.test(text)) text = text.replace(CARDS, '[CARD]');
   return Buffer.from(text, 'latin1');
 }
 
